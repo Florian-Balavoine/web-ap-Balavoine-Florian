@@ -10,3 +10,6 @@
 </head>
 
 <body>
+    <?php if (isset($pageActive)) { ?>
+        <p>Page actuelle : <?php echo htmlspecialchars($pageActive); ?></p>
+    <?php } ?>
