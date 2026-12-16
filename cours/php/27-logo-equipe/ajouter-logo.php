@@ -22,6 +22,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     if ($idEquipe === '' || !isset($_FILES['logo']) || $_FILES['logo']['error'] !== UPLOAD_ERR_OK) {
         $messageErreur = 'Choisir une équipe et un fichier valide.';
+    } elseif ($_FILES['logo']['size'] > 2 * 1024 * 1024) {
+        $messageErreur = 'Le fichier est trop volumineux (maximum 2 Mo).';
+    } elseif (getimagesize($_FILES['logo']['tmp_name']) === false) {
+        $messageErreur = 'Le fichier sélectionné n\'est pas une image valide.';
     } else {
         $nomFichier = $idEquipe . '-' . basename($_FILES['logo']['name']);
 
