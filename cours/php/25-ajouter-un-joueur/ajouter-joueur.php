@@ -39,10 +39,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 'id_equipe' => $idEquipe,
             ]);
 
-            header('Location: liste-joueurs.php');
+            // 1. Ajout du paramètre ?ajout=ok dans la redirection
+            header('Location: liste-joueurs.php?ajout=ok');
             exit;
         } catch (PDOException $exception) {
-            $messageErreur = 'Ce pseudo est déjà utilisé par un autre joueur.';
+            // 2. Vérification du code SQLSTATE 23000 (contrainte UNIQUE sur le pseudo)
+            if ($exception->getCode() === '23000') {
+                $messageErreur = 'Ce pseudo est déjà utilisé par un autre joueur.';
+            } else {
+                $messageErreur = 'Une erreur est survenue lors de l\'ajout du joueur.';
+            }
         }
     }
 }

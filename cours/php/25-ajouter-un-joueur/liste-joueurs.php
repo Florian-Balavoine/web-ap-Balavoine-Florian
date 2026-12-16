@@ -25,6 +25,10 @@ foreach ($joueurs as $joueur) {
 
 <body>
     <h1>Joueurs inscrits</h1>
+    <?php if (isset($_GET['ajout']) && $_GET['ajout'] === 'ok') : ?>
+        <p>Le joueur a bien été ajouté !</p>
+    <?php endif; ?>
+
     <p><a href="ajouter-joueur.php">Ajouter un joueur</a></p>
     <table>
         <thead>
